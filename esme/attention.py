@@ -2,7 +2,7 @@ import torch
 from torch import Tensor, nn
 import torch.nn.functional as F
 from einops import rearrange
-from flash_attn import flash_attn_varlen_func
+from flash_attn_interface import flash_attn_varlen_func
 from esme.lora import LoRA
 from esme.rotary import RotaryEmbedding
 
@@ -114,12 +114,12 @@ class FlashMultiheadAttention(nn.Module):
         '''
         x = flash_attn_varlen_func(
             q, k, v,
-            cu_seqlens_q=cu_lens,
-            cu_seqlens_k=cu_lens,
-            max_seqlen_q=max_len,
-            max_seqlen_k=max_len,
-            dropout_p=self.dropout,
+            cu_lens,
+            cu_lens,
+            max_len,
+            max_len,
             causal=False,
+            softmax_scale=None
         )
         return rearrange(x, 't h d -> t (h d)')
 

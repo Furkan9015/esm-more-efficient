@@ -2,7 +2,7 @@ from typing import Tuple
 import torch
 import torch.nn as nn
 from einops import repeat, rearrange
-from flash_attn import flash_attn_varlen_func
+from flash_attn_interface import flash_attn_varlen_func
 
 
 class PartitionMeanPool(nn.Module):

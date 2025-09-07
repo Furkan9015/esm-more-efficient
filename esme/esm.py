@@ -5,7 +5,7 @@ import torch
 import torch.nn as nn
 from tqdm import tqdm
 import safetensors.torch as safetensors
-from flash_attn.bert_padding import pad_input, unpad_input
+from padding import pad_input, unpad_input
 from esme.download import download_model, model_names
 from esme.head import RobertaLMHead
 from esme.quantization import Linear8bit
